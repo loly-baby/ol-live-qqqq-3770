@@ -1,0 +1,333 @@
+export const languages = ['zh', 'en'] as const;
+export type Lang = (typeof languages)[number];
+
+export const defaultLang: Lang = 'zh';
+
+export function isLang(value: string): value is Lang {
+  return languages.includes(value as Lang);
+}
+
+export const dictionaries = {
+  zh: {
+    brand: '片务台',
+    nav: {
+      home: '首页',
+      features: '功能页',
+      pricing: '定价页',
+      faq: 'FAQ',
+      contact: '联系页',
+      login: '登录',
+      start: '立即开始',
+    },
+    hero: {
+      badge: 'AI 视频素材工作台',
+      title: '把视频做成资产，不只是做成片。',
+      subtitle:
+        '把“导入素材 → AI 理解 → 自动切片 → 多版本包装 → 资产归档 → 发布准备”整合进一个工作台，让一条视频持续产出更多可发布内容。',
+      primary: '立即开始',
+      secondary: '预约演示',
+      helper: '适合播客、访谈、直播、课程、电商讲解、知识内容、MCN 与内容运营团队。',
+    },
+    sections: {
+      logosTitle: '不是单点工具，而是一条 AI 驱动的内容生产链路',
+      painsEyebrow: '为什么内容团队越做越累',
+      painsTitle: '真正拖慢效率的，往往不是剪辑本身。',
+      painsDesc: '素材不是没有价值，而是价值被浪费在混乱的流程里。',
+      aiEyebrow: 'AI 赋能不是一句口号',
+      aiTitle: '让 AI 真正参与内容工作流，而不是只给你一个建议。',
+      aiDesc: 'ClipOps AI 不只是做转写或生成标题，而是把理解、切片、包装、检索、协作一起推进。',
+      featureEyebrow: '功能模块',
+      featureTitle: '从原始素材，到可发布内容，一套系统完成。',
+      featureDesc: '不是把功能堆在一起，而是把原本割裂的动作串成一条完整工作流。',
+      workflowEyebrow: '工作流程',
+      workflowTitle: '6 步，把视频变成可持续产出的内容资产。',
+      workflowDesc: '不是发完一次就结束，而是让每条视频都能被理解、切片、包装、沉淀和复用。',
+      audienceEyebrow: '适用人群',
+      audienceTitle: '谁最适合使用 ClipOps AI？',
+      audienceDesc: '只要你需要把一条视频持续变成多个可发布版本，这套系统就有价值。',
+      whyEyebrow: '为什么选择我们',
+      whyTitle: '不是再做一个剪辑工具，而是做一条内容生产链路。',
+      whyDesc: '普通工具解决的是怎么剪，ClipOps AI 解决的是素材怎么进入、内容怎么理解、版本怎么生成、资产怎么沉淀。',
+      pricingEyebrow: '定价',
+      pricingTitle: '按产能和效率收费，而不是按功能堆砌收费。',
+      pricingDesc: '从个人创作者到小团队，都可以找到合适的起步方式。',
+      ctaTitle: '让视频从素材，变成资产。',
+      ctaDesc: '别再让素材只停留在文件夹里。让每一条视频都变成可理解、可切片、可包装、可归档、可复用的内容资产。',
+      ctaPrimary: '立即开始使用',
+      ctaSecondary: '联系团队演示',
+    },
+    painPoints: [
+      '素材散落在本地、网盘、聊天记录和不同成员手里',
+      '一条长视频里哪几段最值得发，没人能快速判断',
+      '横版改竖版、方版、字幕版，反复返工',
+      '标题、封面文案、标签全靠人工重复写',
+      '发完没有沉淀，下次还得重新找素材、重新剪',
+      '团队协作混乱，审批和交接靠截图与聊天推进',
+    ],
+    aiCards: [
+      {
+        title: 'AI 理解引擎',
+        desc: '自动转写、语义分段、重点提炼、观点识别，把长视频拆成可操作信息。',
+      },
+      {
+        title: 'AI 切片引擎',
+        desc: '按情绪峰值、传播潜力、观点冲突和节奏变化推荐更值得发的片段。',
+      },
+      {
+        title: 'AI 包装引擎',
+        desc: '同步生成标题、封面文案、标签、字幕样式和多平台版本建议。',
+      },
+      {
+        title: 'AI 资产引擎',
+        desc: '让每条视频、每个片段、每份字幕都能进入可搜索、可复用的资产系统。',
+      },
+    ],
+    features: [
+      { title: '导入素材', desc: '本地上传、批量导入、统一收口，让所有原始视频先进入同一个工作台。' },
+      { title: 'AI 理解', desc: '自动转写、分段、摘要、识别重点，让视频从文件变成可理解内容。' },
+      { title: '自动切片', desc: '根据观点密度、情绪峰值、冲突和节奏，推荐更值得发的片段。' },
+      { title: '多版本包装', desc: '一键生成竖版、横版、方版、字幕版，并自动给出标题、封面文案和标签。' },
+      { title: '资产归档', desc: '素材、字幕、片段、标题、导出版本统一入库，后续可搜索、可复用。' },
+      { title: '发布准备', desc: '评论、审批、交接、导出、团队协作都在一个项目空间完成。' },
+    ],
+    workflow: [
+      ['01', '导入素材', '上传视频、建立项目，统一管理原始内容。'],
+      ['02', 'AI 转写与理解', '自动转写、分段、摘要，识别重点和高能片段。'],
+      ['03', '自动切片建议', '快速找到适合传播、适合短视频的内容片段。'],
+      ['04', '多版本包装', '生成不同平台所需的尺寸、字幕和文案建议。'],
+      ['05', '资产归档', '素材、片段、版本和字幕统一保存到资产库。'],
+      ['06', '发布准备与协作', '审核、评论、导出、交接，一套流程走完。'],
+    ] as const,
+    audiences: [
+      ['播客 / 访谈团队', '一条长内容，拆成多条高传播短内容。'],
+      ['直播 / 电商团队', '把直播回放快速变成可继续带货和引流的内容。'],
+      ['课程 / 知识内容团队', '把长课程和录播沉淀为可搜索、可复用的内容资产。'],
+      ['MCN / 小型工作室', '统一素材、统一流程、统一交付，减少重复劳动。'],
+      ['个人创作者', '让一条视频持续产出更多版本，而不是只发一次。'],
+    ] as const,
+    whyCards: [
+      ['资产沉淀', '做完的内容不会散掉，自动进入可搜索、可复用的资产库。'],
+      ['AI 包装', '自动字幕、标题、封面文案、标签建议，一次生成多个版本。'],
+      ['协作可控', '评论、审批、权限、导出、交接统一放在项目里，减少沟通成本。'],
+    ] as const,
+    pricing: [
+      {
+        name: 'Free',
+        price: '¥0',
+        desc: '适合体验产品与个人试用',
+        points: ['每月少量转写分钟', '有限项目数', '基础 AI 切片建议', '基础导出'],
+        cta: '立即体验',
+      },
+      {
+        name: 'Pro',
+        price: '¥149/月',
+        desc: '适合个人创作者与 1-3 人团队',
+        points: ['更高转写额度', '无限项目', 'AI 切片 + 包装', '多规格导出', '资产检索'],
+        cta: '开始使用',
+        featured: true,
+      },
+      {
+        name: 'Team',
+        price: '¥599/月起',
+        desc: '适合内容团队与工作室',
+        points: ['团队成员与权限', '审批流', '共享资产库', '对象存储', '运营级部署'],
+        cta: '预约演示',
+      },
+    ],
+    faq: {
+      title: '用户最常问的问题。',
+      desc: '让第一次来到网站的人，也能快速理解这款产品是什么、适合谁、怎么收费。',
+      items: [
+        ['ClipOps AI 是剪辑软件吗？', '它不只是剪辑软件。它更像一个视频素材工作台，负责导入、转写、切片、包装、归档和发布准备，让团队围绕素材高效协作。'],
+        ['适合个人创作者使用吗？', '适合。个人创作者可以用它把一条长视频快速拆成多个版本，并自动生成字幕、标题建议和平台适配内容。'],
+        ['支持哪些素材类型？', '适合访谈、播客、直播回放、课程录屏、产品讲解、电商内容、品牌内容等长视频或原始素材。'],
+        ['AI 切片是完全自动的吗？', '系统会自动给出候选片段与理由，但你始终可以手动筛选、调整和决定最终导出哪些内容。'],
+        ['做完的内容会保存在哪里？', '素材、转写、片段、导出版本、标题和标签都会进入统一资产库，后续可搜索、可复用、可协作。'],
+        ['团队版和个人版的区别是什么？', '个人版强调个人产能和多版本产出；团队版增加成员、权限、审批流、共享资产库和更适合运营流程的能力。'],
+      ] as const,
+    },
+    contact: {
+      title: '告诉我们你的内容工作流，我们来帮你提速。',
+      desc: '适合想提升长视频拆条效率、建立素材资产库、改善团队协作与审批流的创作者与团队。',
+      submit: '提交咨询',
+      success: '已提交成功，我们会尽快与你联系。',
+      fields: {
+        name: '你的姓名',
+        company: '公司 / 团队名称',
+        email: '邮箱地址',
+        phone: '联系电话',
+        teamSize: '团队规模（如 3 人 / 10 人）',
+        contentType: '主要内容类型（如播客 / 直播 / 课程）',
+        message: '请描述你的需求，例如：我们每周做 8 场直播，需要快速拆短视频、做字幕、交给运营发布。',
+      },
+    },
+    seo: {
+      siteName: 'ClipOps AI｜片务台',
+      description: '一个可上线、可运营、可交付的 AI 视频素材工作台官网，聚焦导入素材、AI 理解、自动切片、多版本包装、资产归档与发布准备。',
+    },
+  },
+  en: {
+    brand: 'ClipOps Desk',
+    nav: {
+      home: 'Home',
+      features: 'Features',
+      pricing: 'Pricing',
+      faq: 'FAQ',
+      contact: 'Contact',
+      login: 'Sign in',
+      start: 'Get started',
+    },
+    hero: {
+      badge: 'AI video operations workspace',
+      title: 'Turn video into assets, not just finished edits.',
+      subtitle:
+        'Bring ingest, AI understanding, auto clipping, multi-format packaging, asset archiving, and publishing prep into one workspace so every long video can produce more usable content.',
+      primary: 'Get started',
+      secondary: 'Book a demo',
+      helper: 'Built for podcasts, interviews, live streams, courses, ecommerce explainers, knowledge creators, agencies, and content teams.',
+    },
+    sections: {
+      logosTitle: 'Not another point tool — an AI-powered content production flow',
+      painsEyebrow: 'Why teams slow down',
+      painsTitle: 'Editing is rarely the real bottleneck.',
+      painsDesc: 'The real loss happens when valuable footage gets trapped inside messy workflows.',
+      aiEyebrow: 'AI that actually moves work forward',
+      aiTitle: 'Let AI operate inside the workflow, not just sit on top of it.',
+      aiDesc: 'ClipOps AI goes beyond transcription or headline generation. It actively pushes understanding, clipping, packaging, retrieval, and collaboration forward.',
+      featureEyebrow: 'Feature modules',
+      featureTitle: 'One system from raw footage to publish-ready content.',
+      featureDesc: 'Instead of stacking features, ClipOps AI connects fragmented content tasks into one operational flow.',
+      workflowEyebrow: 'Workflow',
+      workflowTitle: 'Six steps to turn video into reusable content assets.',
+      workflowDesc: 'Publishing once is not the end goal. The goal is to make every video understandable, searchable, repurposable, and reusable.',
+      audienceEyebrow: 'Audience',
+      audienceTitle: 'Who is ClipOps AI for?',
+      audienceDesc: 'If one video needs to become many outputs, this workflow has value.',
+      whyEyebrow: 'Why us',
+      whyTitle: 'Not another editor — an actual content production system.',
+      whyDesc: 'Traditional tools answer how to edit. ClipOps AI answers how content enters the system, gets understood, becomes multiple outputs, and keeps compounding as an asset.',
+      pricingEyebrow: 'Pricing',
+      pricingTitle: 'Priced around output and efficiency, not feature clutter.',
+      pricingDesc: 'From solo creators to small teams, start with the tier that matches your production volume.',
+      ctaTitle: 'Turn footage into an asset system.',
+      ctaDesc: 'Stop leaving value inside folders. Make every video understandable, searchable, repurposable, archivable, and reusable.',
+      ctaPrimary: 'Start using ClipOps AI',
+      ctaSecondary: 'Talk to sales',
+    },
+    painPoints: [
+      'Footage is scattered across local drives, cloud folders, chat threads, and teammates',
+      'No one knows which moments from a long video are actually worth posting',
+      'Horizontal edits have to be rebuilt into vertical, square, and captioned formats',
+      'Titles, cover copy, and tags are rewritten manually over and over again',
+      'Nothing is archived cleanly, so every new campaign starts from scratch',
+      'Comments, approvals, and handoffs happen in screenshots and chat noise',
+    ],
+    aiCards: [
+      {
+        title: 'AI Understanding Engine',
+        desc: 'Auto transcription, semantic segmentation, key-point extraction, and viewpoint detection turn long-form video into actionable structure.',
+      },
+      {
+        title: 'AI Clip Engine',
+        desc: 'Recommend moments with stronger retention potential using emotion, tension, opinion density, and pacing shifts.',
+      },
+      {
+        title: 'AI Packaging Engine',
+        desc: 'Generate titles, cover hooks, tags, subtitle styles, and platform-ready output suggestions at the same time.',
+      },
+      {
+        title: 'AI Asset Engine',
+        desc: 'Every video, transcript, and clip becomes searchable and reusable inside a growing content system.',
+      },
+    ],
+    features: [
+      { title: 'Ingest', desc: 'Bring local uploads and batch imports into one clean workspace before production begins.' },
+      { title: 'AI understanding', desc: 'Turn files into structured content with transcription, segmentation, summarization, and highlight detection.' },
+      { title: 'Auto clipping', desc: 'Recommend the moments most worth publishing based on density, tension, and emotional swings.' },
+      { title: 'Multi-format packaging', desc: 'Generate vertical, horizontal, square, subtitle-ready, and copy-ready versions from one source.' },
+      { title: 'Asset archive', desc: 'Store footage, transcripts, clips, titles, and exports in a reusable searchable asset library.' },
+      { title: 'Publishing prep', desc: 'Handle comments, approvals, handoff, exports, and team collaboration inside one project space.' },
+    ],
+    workflow: [
+      ['01', 'Ingest footage', 'Upload video, create a project, and centralize raw material.'],
+      ['02', 'AI transcription and understanding', 'Transcribe, segment, summarize, and detect key moments automatically.'],
+      ['03', 'Auto clip suggestions', 'Find moments with stronger short-form and distribution potential.'],
+      ['04', 'Multi-format packaging', 'Generate formats, subtitles, and packaging suggestions for different platforms.'],
+      ['05', 'Asset archiving', 'Store clips, transcript, versions, and subtitles in one structured library.'],
+      ['06', 'Publishing prep and collaboration', 'Review, comment, export, and hand off without leaving the workflow.'],
+    ] as const,
+    audiences: [
+      ['Podcast & interview teams', 'Turn one long conversation into multiple high-leverage short-form pieces.'],
+      ['Live stream & ecommerce teams', 'Reuse replay footage as sales, education, and traffic-driving assets.'],
+      ['Course & knowledge teams', 'Convert lessons and recordings into searchable and reusable video assets.'],
+      ['Studios & agencies', 'Standardize assets, process, and delivery across multiple editors and operators.'],
+      ['Solo creators', 'Get more output from every video instead of publishing just once.'],
+    ] as const,
+    whyCards: [
+      ['Asset compounding', 'Finished content does not disappear. It becomes part of a searchable and reusable library.'],
+      ['AI packaging', 'Generate subtitles, hooks, titles, and metadata along with output-ready versions.'],
+      ['Controlled collaboration', 'Comments, permissions, approvals, exports, and handoffs stay inside the same project.'],
+    ] as const,
+    pricing: [
+      {
+        name: 'Free',
+        price: '$0',
+        desc: 'For testing the workflow and light personal use',
+        points: ['Small monthly transcription quota', 'Limited projects', 'Basic AI clip suggestions', 'Basic exports'],
+        cta: 'Try free',
+      },
+      {
+        name: 'Pro',
+        price: '$19/mo',
+        desc: 'For solo creators and small teams',
+        points: ['Higher transcription limits', 'Unlimited projects', 'AI clipping + packaging', 'Multi-format exports', 'Asset search'],
+        cta: 'Start now',
+        featured: true,
+      },
+      {
+        name: 'Team',
+        price: '$79/mo+',
+        desc: 'For studios and content operations teams',
+        points: ['Team members and permissions', 'Approval flow', 'Shared asset library', 'Object storage', 'Ops-grade deployment'],
+        cta: 'Book demo',
+      },
+    ],
+    faq: {
+      title: 'Questions people ask first.',
+      desc: 'Help first-time visitors understand what the product does, who it serves, and why it matters.',
+      items: [
+        ['Is ClipOps AI a video editor?', 'It goes beyond editing. ClipOps AI is a video operations workspace for ingest, transcription, clipping, packaging, archiving, and publishing prep.'],
+        ['Is it suitable for solo creators?', 'Yes. Solo creators can turn one long-form asset into multiple platform-ready outputs much faster.'],
+        ['What type of footage works best?', 'Interviews, podcasts, live replays, courses, explainers, ecommerce demos, and knowledge content are ideal fits.'],
+        ['Is clipping fully automatic?', 'The system suggests the best candidates automatically, but you always stay in control of final selection and export.'],
+        ['Where is the content stored after processing?', 'Footage, transcripts, clips, exports, titles, and tags are stored inside a structured asset library for future search and reuse.'],
+        ['What is the difference between Pro and Team?', 'Pro focuses on creator productivity. Team adds roles, permissions, approvals, shared libraries, and workflow control.'],
+      ] as const,
+    },
+    contact: {
+      title: 'Show us your content workflow, and we will help you speed it up.',
+      desc: 'Great for teams looking to repurpose long-form video, build an asset library, and improve collaboration and approvals.',
+      submit: 'Send inquiry',
+      success: 'Thanks — your request has been submitted.',
+      fields: {
+        name: 'Your name',
+        company: 'Company / team',
+        email: 'Email',
+        phone: 'Phone',
+        teamSize: 'Team size (e.g. 3 / 10)',
+        contentType: 'Main content type (podcast / livestream / course)',
+        message: 'Describe your use case, for example: We run 8 livestreams a week and need short clips, subtitles, and handoff-ready outputs for our operators.',
+      },
+    },
+    seo: {
+      siteName: 'ClipOps AI',
+      description: 'A launch-ready bilingual AI SaaS website for ClipOps AI, focused on ingest, AI understanding, auto clipping, packaging, asset archiving, and publishing prep.',
+    },
+  },
+} as const;
+
+export type Dictionary = (typeof dictionaries)[Lang];
+
+export function getDictionary(lang: Lang) {
+  return dictionaries[lang];
+}
